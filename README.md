@@ -164,6 +164,12 @@ The corpus and pools are built from CodeCriticBench, MBPP+ and HumanEval+ from
 EvalPlus, and Multi-SWE-bench. Please cite these benchmarks and follow their
 licenses when you use the derived data.
 
+## License
+
+The code, the counterfactual families, and the judge outputs in this repository
+are released under the [MIT License](LICENSE) and are free to use, modify, and
+redistribute. The source benchmarks listed above keep their own licenses.
+
 ## Citation
 
 ```bibtex
