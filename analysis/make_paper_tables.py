@@ -321,7 +321,8 @@ def paired_row(opname, means):
         elif i == 0 or base != base:
             cs.append('%.2f' % m)
         else:
-            cs.append('%.2f ($%+.2f$)' % (m, m - base))
+            # a change that rounds to zero prints as +0.00, never -0.00
+            cs.append(('%.2f ($%+.2f$)' % (m, m - base)).replace('$-0.00$', '$+0.00$'))
     finite = [m for m in means if m == m]
     if finite and means[-1] == min(finite):
         cs[-1] = '\\textbf{%s}' % cs[-1]

@@ -192,7 +192,9 @@ def fig_shift(root, cfgdir, out):
     # the message from three numbers instead of decoding histograms.
     # Segment labels sit inside where they fit and perch above, tinted in
     # the segment's own colour, where they do not.
-    X0, X1, BH, GAP = 2.55, 7.40, 0.60, 0.62
+    # Drawn at the width of one column, so the figure is included unscaled
+    # and its 10 pt labels stay 10 pt on the page.
+    X0, X1, BH, GAP = 2.95, 8.05, 0.42, 0.56
     body = []
     ytop = 0.0
     for name, d in data:
@@ -210,20 +212,24 @@ def fig_shift(root, cfgdir, out):
                             % (colour, x, ytop - BH, x + w, ytop))
                 pct = round(100.0 * frac)
                 label = '%d\\%%' % pct
-                if w > 0.16 * len(label) + 0.35:
+                if w > 0.20 * len(label) + 0.25:
                     body.append('\\node[lbl, text=white] at (%.3f,%.2f) {%s};'
                                 % (x + w / 2, ytop - BH / 2, label))
                 elif frac >= 0.03:
-                    body.append('\\node[font=\\sffamily\\small, '
-                                'text=%s!85!ink, anchor=south] '
+                    # a label above the last segment is right-aligned to the
+                    # bar end so it cannot stick out past the figure
+                    last = colour == 'grn'
+                    body.append('\\node[font=\\sffamily\\small, inner sep=1pt, '
+                                'text=%s!85!ink, anchor=%s] '
                                 'at (%.3f,%.2f) {%s};'
-                                % (colour, x + w / 2, ytop + 0.04, label))
+                                % (colour, 'south east' if last else 'south',
+                                   X1 if last else x + w / 2, ytop + 0.03, label))
             x += w
         body.append('\\draw[ink!25, semithick] (%.3f,%.2f) rectangle (%.3f,%.2f);'
                     % (X0, ytop - BH, X1, ytop))
         ytop -= BH + GAP
-    legend_y = ytop - 0.30
-    lx = X0 + 0.30
+    legend_y = ytop + 0.16
+    lx = 0.90
     for colour, text in (('rdd', 'score fell'), ('gry', 'unchanged'),
                          ('grn', 'score rose')):
         body.append('\\fill[%s!65] (%.3f,%.2f) rectangle (%.3f,%.2f);'
@@ -232,7 +238,7 @@ def fig_shift(root, cfgdir, out):
                     % (lx, legend_y - 0.24, lx + 0.28, legend_y))
         body.append('\\node[lbl, anchor=west] at (%.3f,%.2f) {%s};'
                     % (lx + 0.36, legend_y - 0.12, text))
-        lx += 0.36 + 0.185 * len(text) + 0.70
+        lx += 2.50
     open(os.path.join(out, 'figures/fig_shift.tex'), 'w', encoding='utf-8').write(
         PREAMBLE + '\\begin{tikzpicture}\n' + '\n'.join(body)
         + '\n\\end{tikzpicture}\n' + POSTAMBLE)
