@@ -859,7 +859,7 @@ BACKBONE_LABEL = [
     ('lm', 'Llama-3.1-8B-Instruct'),
 ]
 BACKBONE_STAGE = [
-    ('base', 'zero-shot'),
+    ('base', r'\base{}'),
     ('saja_cv', r'\sajacv{}'),
     ('sft', r'\sft{}'),
     ('continued_sft', r'\csft{}'),
