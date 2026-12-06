@@ -1,0 +1,13 @@
+model_id: models/Qwen2.5-Coder-7B-Instruct
+adapter_path: outputs/codecritic-scoring-aug-sft-noanchor-seed42/final
+method: ablation_noanchor_seed42
+input: data/processed/codecritic_scoring/humaneval_plus_external_confirmation_v1.jsonl
+output: results/codecritic_scoring/cf/bf16_study/ablation_noanchor_seed42_humaneval_predictions.jsonl
+local_files_only: true
+quantization: bf16
+device: cuda:0
+batch_size: 8
+max_input_tokens: 16384
+max_new_tokens: 256
+do_sample: false
+seed: 42

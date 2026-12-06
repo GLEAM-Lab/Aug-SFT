@@ -1,0 +1,13 @@
+model_id: models/Meta-Llama-3.1-8B-Instruct
+method: lm_base_seedna
+input: data/processed/codecritic_scoring/cf/dev_rows.jsonl
+output: results/codecritic_scoring/cf/bf16_study/lm_base_seedna_devfam_predictions.jsonl
+local_files_only: true
+quantization: bf16
+device: cuda:0
+batch_size: 8
+max_input_tokens: 16384
+max_new_tokens: 256
+do_sample: false
+seed: 123
+trust_remote_code: true

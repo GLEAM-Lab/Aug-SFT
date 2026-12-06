@@ -1,0 +1,13 @@
+model_id: models/Qwen2.5-Coder-14B-Instruct
+adapter_path: outputs/codecritic-scoring-qwen14b-aug-sft-cf-seed123/final
+method: q14_aug_sft_seed123
+input: data/processed/codecritic_scoring/cf/mbpp_identifier_rows.jsonl
+output: results/codecritic_scoring/cf/bf16_study/q14_aug_sft_seed123_mbpp_identfam_predictions.jsonl
+local_files_only: true
+quantization: bf16
+device: cuda:0
+batch_size: 8
+max_input_tokens: 16384
+max_new_tokens: 256
+do_sample: false
+seed: 123

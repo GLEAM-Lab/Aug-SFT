@@ -1,0 +1,52 @@
+{
+  "humaneval": {
+    "ok_direct": 492,
+    "ok_fenced": 268,
+    "output": "data/processed/codecritic_scoring/cf/canon_humaneval_rows.jsonl",
+    "rename_fail": 0,
+    "rows": 760,
+    "source": "data/processed/codecritic_scoring/humaneval_plus_external_confirmation_v1.jsonl",
+    "unchanged": 0,
+    "unparsable": 0
+  },
+  "identfam": {
+    "ok_direct": 224,
+    "ok_fenced": 0,
+    "output": "data/processed/codecritic_scoring/cf/canon_identfam_rows.jsonl",
+    "rename_fail": 0,
+    "rows": 224,
+    "source": "data/processed/codecritic_scoring/cf/test_identifier_rows.jsonl",
+    "unchanged": 0,
+    "unparsable": 0
+  },
+  "mbpp_identfam": {
+    "ok_direct": 584,
+    "ok_fenced": 0,
+    "output": "data/processed/codecritic_scoring/cf/canon_mbpp_identfam_rows.jsonl",
+    "rename_fail": 0,
+    "rows": 584,
+    "source": "data/processed/codecritic_scoring/cf/mbpp_identifier_rows.jsonl",
+    "unchanged": 0,
+    "unparsable": 0
+  },
+  "test": {
+    "ok_direct": 661,
+    "ok_fenced": 29,
+    "output": "data/processed/codecritic_scoring/cf/canon_test_rows.jsonl",
+    "rename_fail": 0,
+    "rows": 910,
+    "source": "data/processed/codecritic_scoring/test.jsonl",
+    "unchanged": 224,
+    "unparsable": 220
+  },
+  "testfam": {
+    "ok_direct": 448,
+    "ok_fenced": 0,
+    "output": "data/processed/codecritic_scoring/cf/canon_testfam_rows.jsonl",
+    "rename_fail": 0,
+    "rows": 448,
+    "source": "data/processed/codecritic_scoring/cf/test_rows.jsonl",
+    "unchanged": 0,
+    "unparsable": 0
+  }
+}

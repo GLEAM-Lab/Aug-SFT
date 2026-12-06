@@ -1,0 +1,25 @@
+{
+  "attrition": {
+    "identifier_attempted": 57,
+    "identifier_retained": 57,
+    "mutant_not_killed": 32,
+    "mutation_unavailable": 201,
+    "parent_fails_public_tests": 2,
+    "source_rows": 292
+  },
+  "base_predictions": null,
+  "base_predictions_sha256": null,
+  "families_output": "data\\processed\\codecritic_scoring\\cf_compare\\mbppall_compare_families.jsonl",
+  "family_count": 57,
+  "flat_output": "data\\processed\\codecritic_scoring\\cf_compare\\mbppall_compare_rows.jsonl",
+  "flat_row_count": 228,
+  "mutation": "compare",
+  "protocol": "execution-grounded-2x2-counterfactual-family-v1",
+  "source_file": "data\\processed\\codecritic_scoring\\mbpp_correct_one_per_task.jsonl",
+  "source_sha256": "c696f031df4666031e3b57d23f7ee1054f6322f17d387066cf7476ff26ab2f85",
+  "task_count": 57,
+  "test_split_accessed": false,
+  "transform_counts": {
+    "identifier": 57
+  }
+}

@@ -1,0 +1,13 @@
+model_id: models/Qwen2.5-Coder-3B-Instruct
+adapter_path: outputs/codecritic-scoring-3b-continued-sft-seed123/final
+method: q3b_continued_sft_seed123
+input: data/processed/codecritic_scoring/humaneval_plus_external_confirmation_v1.jsonl
+output: results/codecritic_scoring/cf/bf16_study/q3b_continued_sft_seed123_humaneval_predictions.jsonl
+local_files_only: true
+quantization: bf16
+device: cuda:0
+batch_size: 8
+max_input_tokens: 16384
+max_new_tokens: 256
+do_sample: false
+seed: 123

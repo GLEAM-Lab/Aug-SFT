@@ -1,0 +1,13 @@
+model_id: models/Qwen2.5-Coder-7B-Instruct
+adapter_path: outputs/codecritic-scoring-aug-sft-cf-seed3407/final
+method: aug_sft_seed3407
+input: data/processed/codecritic_scoring/cf/test_identifier_rows.jsonl
+output: results/codecritic_scoring/cf/bf16_study/aug_sft_seed3407_identfam_predictions.jsonl
+local_files_only: true
+quantization: bf16
+device: cuda:0
+batch_size: 8
+max_input_tokens: 16384
+max_new_tokens: 256
+do_sample: false
+seed: 3407

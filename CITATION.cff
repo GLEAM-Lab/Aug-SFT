@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "When Correct Code Looks Wrong: Counterfactual Family Supervision for LLM Code Judges"
+authors:
+  - family-names: Yang
+    given-names: Boyang
+  - family-names: Jiang
+    given-names: Hai
+  - family-names: Tian
+    given-names: Haoye
+preferred-citation:
+  type: conference-paper
+  title: "When Correct Code Looks Wrong: Counterfactual Family Supervision for LLM Code Judges"
+  authors:
+    - family-names: Yang
+      given-names: Boyang
+    - family-names: Jiang
+      given-names: Hai
+    - family-names: Tian
+      given-names: Haoye
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027
