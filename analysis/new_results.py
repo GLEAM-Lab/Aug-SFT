@@ -65,7 +65,7 @@ def commercial(out):
     ours = {k: statistics.mean(r[k] for r in runs) for k in runs[0]}
     ours['cons'] = statistics.mean(consistency(families(ident, load(p))) for p in paper_runs('aug_sft', 'identfam'))
     cols = ('BAcc', 'TPR', 'FPR', 'cons')
-    tex = r"""\begin{table}[!tb]
+    tex = r"""\begin{table}[t]
 \centering\setlength{\tabcolsep}{3pt}{\small
 \begin{tabular}{lcccc}
 \toprule
@@ -115,7 +115,7 @@ def unseen(out):
         body.append('%-18s & %-3d & %.2f & \\textbf{%.2f} & $%+.2f$ \\\\' % (name, n, c, a, a - c))
         print('  %-19s %3d families  Continued-SFT %.2f  Aug-SFT %.2f  difference %+.2f' % (name, n, c, a, a - c))
         print('      per seed  Continued-SFT %s | Aug-SFT %s' % (' '.join('%.2f' % v for v in cv), ' '.join('%.2f' % v for v in av)))
-    tex = r"""\begin{table}[!tb]
+    tex = r"""\begin{table}[t]
 \centering\setlength{\tabcolsep}{2pt}{\small
 \begin{tabular}{lcccc}
 \toprule

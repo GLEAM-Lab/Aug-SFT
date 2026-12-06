@@ -394,7 +394,7 @@ def table_paired_fa(cells, fams, out):
     """
     body = paired_blocks(cells, 'fa')
     open(os.path.join(out, 'sft_paired_fa.tex'), 'w', encoding='utf-8').write(
-        HEAD + r"""\begin{table*}[!htbp]
+        HEAD + r"""\begin{table*}[t]
 \centering\setlength{\tabcolsep}{2.5pt}{\small
 \begin{tabular}{lccccc}
 \toprule
@@ -483,7 +483,7 @@ def table_main(cells, out):
         rows.append('%-10s & %s \\\\' % (label, ' & '.join(cells_out)))
     body = '\n'.join(rows)
     open(os.path.join(out, 'sft_main.tex'), 'w', encoding='utf-8').write(
-        HEAD + r"""\begin{table*}[!htbp]
+        HEAD + r"""\begin{table*}[t]
 \centering\setlength{\tabcolsep}{3.5pt}{\small
 \begin{tabular}{lcccccc}
 \toprule
@@ -539,7 +539,7 @@ def table_unseen(cells, fams, out):
         rows.append('%-10s & %s \\\\' % (label, ' & '.join(texts)))
     body = '\n'.join(rows)
     open(os.path.join(out, 'sft_unseen.tex'), 'w', encoding='utf-8').write(
-        HEAD + r"""\begin{table}[!htbp]
+        HEAD + r"""\begin{table}[t]
 \centering\setlength{\tabcolsep}{3pt}{\small
 \begin{tabular}{lcccc}
 \toprule
@@ -619,8 +619,8 @@ def table_canon(cells, out):
         rows.append('%-24s & %s \\\\' % (tag, ' & '.join(texts)))
     body = '\n'.join(rows)
     open(os.path.join(out, 'sft_canon.tex'), 'w', encoding='utf-8').write(
-        HEAD + r"""\begin{table}[!htbp]
-\centering\setlength{\tabcolsep}{2pt}{\footnotesize
+        HEAD + r"""\begin{table}[t]
+\centering\setlength{\tabcolsep}{2pt}{\small
 \begin{tabular}{lccccc}
 \toprule
 & \multicolumn{3}{c}{paired FR $\downarrow$} & \multicolumn{2}{c}{BAcc $\uparrow$} \\
@@ -639,8 +639,8 @@ single runs.}
 
 def _write_ablation(out, body, note):
     open(os.path.join(out, 'sft_ablation.tex'), 'w', encoding='utf-8').write(
-        (HEAD + r"""\begin{table}[!htbp]
-\centering\setlength{\tabcolsep}{2pt}{\footnotesize
+        (HEAD + r"""\begin{table}[t]
+\centering\setlength{\tabcolsep}{2pt}{\small
 \begin{tabular}{lccccc}
 \toprule
 & \multicolumn{2}{c}{test} & families & ident. & HE+ \\
@@ -694,8 +694,8 @@ def table_scale(cells, out):
                        ('q14_aug_sft', r'\ours{} (14B)')))
     body = '\n'.join(rows)
     open(os.path.join(out, 'sft_scale.tex'), 'w', encoding='utf-8').write(
-        HEAD + r"""\begin{table}[!htbp]
-\centering\setlength{\tabcolsep}{2.5pt}{\footnotesize
+        HEAD + r"""\begin{table}[t]
+\centering\setlength{\tabcolsep}{2.5pt}{\small
 \begin{tabular}{lcccc}
 \toprule
 & \multicolumn{2}{c}{BAcc (\%) $\uparrow$} & \multicolumn{2}{c}{consistency (\%) $\uparrow$} \\
@@ -781,8 +781,8 @@ def table_backbone_main(cells, out):
         rows.append('%-12s & %s \\\\' % (slabel, ' & '.join(cs)))
     body = '\n'.join(rows)
     open(os.path.join(out, 'sft_backbone_main.tex'), 'w', encoding='utf-8').write(
-        HEAD + r"""\begin{table}[!htbp]
-\centering\setlength{\tabcolsep}{3pt}{\footnotesize
+        HEAD + r"""\begin{table}[t]
+\centering\setlength{\tabcolsep}{3pt}{\small
 \begin{tabular}{lccc}
 \toprule
 & families & \multicolumn{2}{c}{HE+} \\
@@ -903,8 +903,8 @@ def table_backbone(cells, out):
             rows.append('\\quad %-12s & %s \\\\' % (slabel, ' & '.join(texts)))
     body = '\n'.join(rows)
     open(os.path.join(out, 'sft_backbone.tex'), 'w', encoding='utf-8').write(
-        HEAD + r"""\begin{table}[!htbp]
-\centering\setlength{\tabcolsep}{2pt}{\footnotesize
+        HEAD + r"""\begin{table}[t]
+\centering\setlength{\tabcolsep}{2pt}{\small
 \begin{tabular}{lccccc}
 \toprule
 & test & families & ident. & \multicolumn{2}{c}{HE+} \\
@@ -934,8 +934,8 @@ def table_phenomenon(cells, out):
         rows.append('%-10s & %s \\\\' % (label, ' & '.join(cs)))
     body = '\n'.join(rows)
     open(os.path.join(out, 'sft_phenomenon.tex'), 'w', encoding='utf-8').write(
-        HEAD + r"""\begin{table}[!htbp]
-\centering\setlength{\tabcolsep}{2.5pt}{\footnotesize
+        HEAD + r"""\begin{table}[t]
+\centering\setlength{\tabcolsep}{2.5pt}{\small
 \begin{tabular}{lcccc}
 \toprule
 & \multicolumn{2}{c}{paired FR (\%) $\downarrow$} & \multicolumn{2}{c}{consistency (\%) $\uparrow$} \\
